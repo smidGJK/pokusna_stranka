@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Volba tématu a stylu pro videoprojekt</title>
+</head>
+<body>
+<h1>Téma:</h1>
+<p id="demo"></p>
+<h1>Způsob zpracování:</h1>
+<p id="zpusob"></p>
+
+<script>
+function getRndInteger(min, max) {
+  return Math.floor(Math.random() * (max - min + 1) ) + min;
+}
+const zamereni = [
+"Mosty jako podání ruky",
+"Mosty jako spojující prvek",
+"Mosty jako přechod, změna a vývoj",
+"Mosty jako způsob překonání překážek",
+"Mosty jako možnost spojení nespojitelného"];
+document.getElementById("demo").innerHTML = zamereni[getRndInteger(0,4)];
+
+const styl = [
+"Sestřih časosběrů reálného nebo simulovaného prostředí, doplněný vlastním hudebním a mluveným zvukem.",
+"Krátký dokumentární/výukový film. Natočené ilustrační záběry, nákresy, fundovaný komentář.",
+"Stopmotion animace. Nafocené jednotlivé snímky složené do videa. Hudební podkres může být převzatý.",
+"Digitálně kreslená animace. Například v programu Krita, doplněná vlastním hudebním nebo mluveným doprovodem.",
+];
+document.getElementById("zpusob").innerHTML = styl[getRndInteger(0,3)];
+</script>
+</body>
+</html>
