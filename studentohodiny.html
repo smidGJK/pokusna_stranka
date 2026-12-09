@@ -1,0 +1,428 @@
+<style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 24px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #111827;
+    }
+
+    .clear-btn {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .result-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .result-label {
+      font-weight: 500;
+      color: #1e40af;
+    }
+
+    .result-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4b5563;
+      padding: 0 6px 10px 6px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    th.row-num,
+    td.row-num {
+      width: 32px;
+      text-align: center;
+      color: #9ca3af;
+      font-size: 0.85rem;
+    }
+
+    td {
+      padding: 5px 6px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+  </style>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Výpočet vytížení</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 24px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1000px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #111827;
+    }
+
+    .clear-btn {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .result-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .result-box.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .result-label {
+      font-weight: 500;
+      color: #1e40af;
+    }
+
+    .result-box.error .result-label {
+      color: #991b1b;
+    }
+
+    .result-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .result-box.error .result-value {
+      color: #b91c1c;
+      font-size: 1.15rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4b5563;
+      padding: 0 6px 10px 6px;
+      border-bottom: 2px solid #e5e7eb;
+      vertical-align: bottom;
+    }
+
+    th.row-num,
+    td.row-num {
+      width: 32px;
+      text-align: center;
+      color: #9ca3af;
+      font-size: 0.85rem;
+    }
+
+    td {
+      padding: 5px 6px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+
+    input[type="number"].input-error {
+      border-color: #ef4444;
+      background-color: #fef2f2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Levá půlka: Běžný provoz -->
+    <section class="panel" id="panel-bezny">
+      <div class="panel-header">
+        <h2>Běžný provoz</h2>
+        <button type="button" class="clear-btn" onclick="clearSection('bezny')">Vymazat</button>
+      </div>
+
+      <div class="result-box" id="result-box-bezny">
+        <span class="result-label">Počet studentohodin:</span>
+        <span class="result-value" id="result-bezny">0</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th class="row-num">#</th>
+            <th>Počet hodin</th>
+            <th>Počet studentů</th>
+          </tr>
+        </thead>
+        <tbody id="rows-bezny"></tbody>
+      </table>
+    </section>
+
+    <!-- Pravá půlka: Na akci -->
+    <section class="panel" id="panel-akce">
+      <div class="panel-header">
+        <h2>Na akci</h2>
+        <button type="button" class="clear-btn" onclick="clearSection('akce')">Vymazat</button>
+      </div>
+
+      <div class="result-box" id="result-box-akce">
+        <span class="result-label">Počet studentohodin:</span>
+        <span class="result-value" id="result-akce">0</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th class="row-num">#</th>
+            <th>Délka programu</th>
+            <th>Počet opakování</th>
+            <th>Kapacita</th>
+            <th>Počet spoluvedoucích</th>
+          </tr>
+        </thead>
+        <tbody id="rows-akce"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const ROW_COUNT = 16;
+
+    function createRows(tbodyId, colCount, sectionName) {
+      const tbody = document.getElementById(tbodyId);
+      for (let i = 1; i <= ROW_COUNT; i++) {
+        const tr = document.createElement('tr');
+
+        const numTd = document.createElement('td');
+        numTd.className = 'row-num';
+        numTd.textContent = i + '.';
+        tr.appendChild(numTd);
+
+        for (let c = 0; c < colCount; c++) {
+          const td = document.createElement('td');
+          const input = document.createElement('input');
+          input.type = 'number';
+          input.step = 'any';
+          input.min = '0';
+          input.placeholder = (sectionName === 'akce' && c === 3) ? '1' : '0';
+          input.dataset.section = sectionName;
+          input.addEventListener('input', () => calculate(sectionName));
+          td.appendChild(input);
+          tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    function calculate(sectionName) {
+      const tbody = document.getElementById('rows-' + sectionName);
+      const rows = tbody.querySelectorAll('tr');
+      const resultBox = document.getElementById('result-box-' + sectionName);
+      const resultEl = document.getElementById('result-' + sectionName);
+
+      let total = 0;
+      let hasZeroDivision = false;
+
+      rows.forEach(row => {
+        const inputs = row.querySelectorAll('input');
+
+        if (sectionName === 'bezny') {
+          const h = parseFloat(inputs[0].value) || 0;
+          const s = parseFloat(inputs[1].value) || 0;
+          total += h * s;
+        } else if (sectionName === 'akce') {
+          const d = parseFloat(inputs[0].value) || 0;
+          const o = parseFloat(inputs[1].value) || 0;
+          const k = parseFloat(inputs[2].value) || 0;
+          const numerator = d * o * k;
+
+          const divInput = inputs[3];
+          divInput.classList.remove('input-error');
+          const rawDiv = divInput.value.trim();
+
+          if (numerator !== 0) {
+            if (rawDiv === '') {
+              // Pokud není počet spoluvedoucích vyplněn, nedělí se (bere se jako 1)
+              total += numerator;
+            } else {
+              const divisor = parseFloat(rawDiv);
+              if (isNaN(divisor) || divisor === 0) {
+                divInput.classList.add('input-error');
+                hasZeroDivision = true;
+              } else {
+                total += numerator / divisor;
+              }
+            }
+          }
+        }
+      });
+
+      if (hasZeroDivision) {
+        resultBox.classList.add('error');
+        resultEl.textContent = 'Nelze dělit nulou';
+      } else {
+        resultBox.classList.remove('error');
+        resultEl.textContent = total.toLocaleString('cs-CZ', { maximumFractionDigits: 4 });
+      }
+    }
+
+    function clearSection(sectionName) {
+      const inputs = document.querySelectorAll(`#rows-${sectionName} input`);
+      inputs.forEach(input => {
+        input.value = '';
+        input.classList.remove('input-error');
+      });
+      calculate(sectionName);
+    }
+
+    // Vygenerování 16 řádků pro obě poloviny
+    createRows('rows-bezny', 2, 'bezny');
+    createRows('rows-akce', 4, 'akce');
+  </script>
+
+</body>
+</html>
